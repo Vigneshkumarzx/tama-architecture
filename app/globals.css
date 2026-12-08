@@ -1,26 +1,57 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Design tokens — see /DESIGN.md */
+@theme {
+  --color-limestone: #f4f2ed;
+  --color-plaster: #eae6df;
+  --color-ink: #141413;
+  --color-stone: #6b6860;
+  --color-brass: #b89b72;
+
+  /* Brand — dark header / crest + metallic gold (logo contrast) */
+  --color-navy: #0f172a;
+  --color-gold: #c59b27;
+
+  --ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-montserrat-src), ui-sans-serif, system-ui, sans-serif;
+  --font-montserrat: var(--font-montserrat-src), ui-sans-serif, system-ui, sans-serif;
+  --font-plex: var(--font-plex-src), ui-monospace, monospace;
+  --font-serif: var(--font-instrument-serif), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Shared 12-column drafting container. Grid overlay + navbar both align to it. */
+@utility container-arch {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-limestone);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-limestone);
+}
+
+/* Hero entrance: hidden only when JS is running (layout sets data-js); GSAP reveals. */
+html[data-js] [data-hero-enter] {
+  opacity: 0;
+}
+html[data-js] [data-hero-line] {
+  transform: translateY(105%);
 }
